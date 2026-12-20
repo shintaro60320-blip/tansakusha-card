@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>探索者紹介カードメーカー｜調査書類風・スマホで無料｜TRPG ホラー卓</title>
+<meta name="description" content="TRPG の探索者（キャラクター）紹介を、1920年代の調査書類のような1枚の画像にできる無料ツール。立ち絵と名前・職業・一言・特技を入れて、生還・ロストの判子を押して PNG で保存。スマホだけで完結し、写真はどこにも送信しません。">
+<meta property="og:title" content="探索者紹介カードメーカー｜調査書類風・スマホで無料">
+<meta property="og:description" content="立ち絵と数項目を入れるだけで、極秘の調査書類風の紹介画像に。生還・ロストの判子つき。登録不要・写真は送信しません。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shintaro60320-blip.github.io/tansakusha-card/">
+<meta property="og:image" content="https://shintaro60320-blip.github.io/tansakusha-card/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shintaro60320-blip.github.io/tansakusha-card/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a2420;--paper:#efe6d2;--red:#a3261d;--line:#cbbd9f}
+*{box-sizing:border-box}
+body{margin:0;background:#1d1a17;color:#efe6d2;font-family:"Shippori Mincho",serif;line-height:1.7}
+header{max-width:980px;margin:0 auto;padding:28px 18px 6px}
+h1{font-size:clamp(22px,5vw,32px);margin:0 0 4px;letter-spacing:.04em}
+.lead{margin:0;color:#cdbf9f;font-size:15px}
+.tag{display:inline-block;font-family:"Special Elite",monospace;color:#d46a5e;border:1px solid #d46a5e;padding:0 8px;font-size:13px;margin-bottom:8px;letter-spacing:.12em}
+main{max-width:980px;margin:0 auto;padding:12px 18px 40px;display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:860px){main{grid-template-columns:360px 1fr}}
+@media(max-width:859px){.preview{order:-1;position:static}#save{display:none}}
+@media(min-width:860px){#save2{display:none}}
+input[type=range]{accent-color:#a3261d}
+.panel{background:#2a2520;border:1px solid #3d362e;border-radius:10px;padding:16px}
+label{display:block;font-size:13px;color:#cdbf9f;margin:12px 0 4px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:9px 10px;border-radius:6px;border:1px solid #4a4238;background:#171411;color:#f3ecdc}
+textarea{resize:vertical;min-height:58px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:14px;padding:6px 10px;border-radius:999px;border:1px solid #4a4238;background:#171411;color:#e9dfc8;cursor:pointer}
+.seg button[aria-pressed=true]{background:#efe6d2;color:#2a2420;border-color:#efe6d2}
+input[type=range]{width:100%}
+.file{display:block;padding:12px;border:1px dashed #6b6052;border-radius:8px;text-align:center;cursor:pointer;color:#e9dfc8}
+.file input{display:none}
+.preview{position:sticky;top:10px;align-self:start}
+canvas{width:100%;height:auto;display:block;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.save{display:block;width:100%;margin-top:14px;font:inherit;font-weight:800;font-size:18px;padding:14px;border:0;border-radius:8px;background:#a3261d;color:#fff;cursor:pointer}
+.note{font-size:13px;color:#a99c83;margin:8px 0 0}
+#out{display:none;margin-top:12px}
+#out img{width:100%}
+section.more{max-width:980px;margin:0 auto;padding:0 18px 30px;color:#d9ceb6;font-size:15px}
+section.more h2{font-size:19px;border-bottom:1px solid #3d362e;padding-bottom:6px}
+section.more a{color:#e8a49b}
+footer{max-width:980px;margin:0 auto;padding:18px;font-size:12px;color:#8f846f}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+<span class="tag">CONFIDENTIAL · FREE</span>
+<h1>探索者紹介カードメーカー</h1>
+<p class="lead">立ち絵と数項目を入れて、判子を押すだけ。1920年代の調査書類のような紹介画像を、スマホだけで作れます。登録不要・無料。</p>
+</header>
+<main>
+<div class="panel">
+  <label class="file" for="photo">立ち絵・写真を選ぶ（任意）<input id="photo" type="file" accept="image/*"></label>
+  <label for="zoom">写真の大きさ</label><input id="zoom" type="range" min="100" max="300" value="100">
+  <div class="row">
+    <div><label for="px">左右</label><input id="px" type="range" min="-100" max="100" value="0"></div>
+    <div><label for="py">上下</label><input id="py" type="range" min="-100" max="100" value="0"></div>
+  </div>
+  <label for="name">名前</label><input id="name" type="text" maxlength="20" value="朝霧 透">
+  <label for="roman">読み（英字）</label><input id="roman" type="text" maxlength="24" value="TOHRU ASAGIRI">
+  <div class="row">
+    <div><label for="job">職業</label><input id="job" type="text" maxlength="12" value="古書店主"></div>
+    <div><label for="age">年齢</label><input id="age" type="text" maxlength="6" value="34歳"></div>
+  </div>
+  <label for="quote">一言（所見の欄に入ります）</label><textarea id="quote" maxlength="44">本は燃やすな。読んだ者を止めろ。</textarea>
+  <label>特技（3つまで）</label>
+  <div class="row"><input id="s1" type="text" maxlength="8" value="図書館"><input id="s2" type="text" maxlength="8" value="古文書"></div>
+  <input id="s3" type="text" maxlength="8" value="目星" style="margin-top:8px">
+  <label>判子</label>
+  <div class="seg" id="stamp">
+    <button type="button" data-v="">なし</button><button type="button" data-v="生還" aria-pressed="true">生還</button><button type="button" data-v="ロスト">ロスト</button><button type="button" data-v="発狂">発狂</button><button type="button" data-v="継続">継続</button>
+  </div>
+  <label for="file_no">書類番号（任意）</label><input id="file_no" type="text" maxlength="16" value="No. 1924-0137">
+  <label>紙の色</label>
+  <div class="seg" id="paper">
+    <button type="button" data-v="kinari" aria-pressed="true">生成り</button><button type="button" data-v="aozumi">灰青</button><button type="button" data-v="yoru">夜</button>
+  </div>
+  <label>形</label>
+  <div class="seg" id="ratio">
+    <button type="button" data-v="v" aria-pressed="true">縦（4:5）</button><button type="button" data-v="h">横（16:9）</button>
+  </div>
+  <button class="save" id="save2" type="button">画像を保存（PNG）</button>
+</div>
+<div class="preview">
+  <canvas id="cv" width="1080" height="1350" aria-label="できあがりの見本"></canvas>
+  <button class="save" id="save" type="button">画像を保存（PNG）</button>
+  <p class="note">写真も文字も、この端末の中だけで処理します（送信しません）。<br>iPhone で保存できない時は、保存後に出る画像を長押し→「写真に保存」。</p>
+  <div id="out"><img id="outimg" alt="保存用の画像"></div>
+</div>
+</main>
+<section class="more">
+<h2>こんな時に</h2>
+<p>・ホラー卓や探索系の TRPG で、セッション前に自分の探索者を卓のサーバーや X で紹介したい時。<br>・通過後に「生還」「ロスト」の判子を押して、記念の1枚を残したい時。<br>・Photoshop も専用アプリも無く、スマホしか無い時。</p>
+<p>X や Discord の一覧では画像が小さく表示されます。項目は「名前・職業・一言・特技3つ」に絞ってあり、小さくても読めるように名前を大きくしています。</p>
+<h2>ホラー卓の画面づくりに</h2>
+<p>同じ作り手が BOOTH で、ココフォリアに置ける<a href="https://aprie.booth.pm/items/9456976">動く警告マーカー</a>や、Discord のリアクション用の<a href="https://aprie.booth.pm/items/9457267">ホラー卓の進行スタンプ</a>を出しています（どちらも無料版あり）。</p>
+</section>
+<footer>オーダーメイドのアプリ工房 アプリエ｜この道具は生成AIを使って作り、動作を確かめています。特定の TRPG 作品・出版社の公式の物ではなく、関係もありません。作った画像はご自由にお使いください（立ち絵の権利は描いた方にあります）。　<a href="https://shintaro60320-blip.github.io/">ほかの無料ツール</a><img src="https://hits.sh/shintaro60320-blip.github.io/tansakusha-card.svg" alt="" width="1" height="1" style="position:absolute;left:-9999px"></footer>
+<script src="app.js"></script>
+</body>
+</html>
